@@ -221,7 +221,7 @@ function make() {
   const kanaN = groups.reduce((a, g) => a + (g.key && [...g.src].every(isKana) ? [...g.src].length : 0), 0), snd = rows.filter(r => r.read && !r.whole).length / (rows.length || 1);
   $('lvl').innerHTML = rows.length ? `解く難しさ：<b>${snd < .3 ? 'やさしい' : snd < .6 ? 'ふつう' : 'むずかしい'}</b>　${kanaN >= 3 ? `かなが${kanaN}字。漢字で言い換えると解きやすくなります。` : snd < .3 ? 'ほとんどの字が、そのまま読めます。' : snd < .6 ? '音で読み替える字があります。' : '音で読み替える字が多めです。'}` : '漢字が多いほどやさしく、ひらがなが多いほど難しくなります。';
   $('bad').innerHTML = bad.length ? `<p class="err">暗号にできない字：${bad.map(g => `「${esc(g.src)}」`).join('')}</p><p class="sub">${esc(bad[0].bad)}。この字は暗号から抜けています。</p>` : '';
-  for (const i of ['c-link', 'c-text', 'c-img', 'try']) $(i).disabled = !rows.length;
+  for (const i of ['c-link', 'c-text', 'c-img', 'try']) $(i).disabled = !rows.length; prep();
   $('undo').disabled = !past.length; $('brk').hidden = !groups.some(g => !g.sep);
   $('groups').innerHTML = groups.map((g, gi) => g.sep ? '' : `<li class="g">${g.bad ? `<p class="err" style="padding:12px 0">${esc(g.src)}：${g.bad}</p>` : `<ol>${g.rows.map((r, i) => line(g, gi, r, i)).join('')}</ol>`}</li>`).join('');
   $('seen').innerHTML = groups.map(g => g.sep ? '　' : (g.rows || []).map(r => r.weak ? `<u>${esc(r.ch)}</u>` : esc(r.ch)).join('')).join('');
@@ -299,7 +299,24 @@ async function png() {
   ch('駅', 56, 192, 56); ch('番', 170, 192, 56); ch('暗', 284, 76, 62, '#fff'); ch('号', 284, 196, 68); [...'メーカー'].forEach((c, k) => ch(c, 402 + 96 * k, 205, 92)); x.restore();
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
-$('c-img').onclick = async () => { try { await dl.save({ filename: '駅番号暗号.png', data: await png() }); } catch { toast('保存しませんでした'); } };
+// スマホでは共有画面を開く（「画像を保存」もその中にある）。
+// 押してから画像を作ると、時間切れで共有画面が開かないことがあるので、暗号が変わるたびに先に作っておく
+const file = b => new File([b], '駅番号暗号.png', { type: 'image/png' });
+const SHARE = matchMedia('(pointer:coarse)').matches && !!navigator.canShare?.({ files: [file(new Blob(['x']))] });
+if (SHARE) $('c-img').textContent = '画像を保存・共有';
+let shot = null, shotT;
+const shotKey = () => cipherText(rowsOf(), S.memo);
+async function shoot() { const key = shotKey(), f = file(await png()); if (key === shotKey()) shot = { key, f }; return f; }
+function prep() { if (!SHARE) return; clearTimeout(shotT); if (rowsOf().length) shotT = setTimeout(() => shoot().catch(() => {}), 350); }
+$('c-img').onclick = async () => {
+  if (!SHARE) { try { await dl.save({ filename: '駅番号暗号.png', data: await png() }); } catch { toast('保存しませんでした'); } return; }
+  try { await navigator.share({ files: [shot?.key === shotKey() ? shot.f : await shoot()] }); }
+  catch (e) {
+    if (e.name === 'AbortError') return;  // 共有画面を閉じただけ
+    if (e.name === 'NotAllowedError') return toast('画像の準備ができました。もう一度押してください');
+    await dl.save({ filename: '駅番号暗号.png', data: await png() });
+  }
+};
 
 /* 解く */
 const QS = [['やさしい', '今夜九時 銀座', 2, 11], ['ふつう', '誕生日おめでとう', 1, 5], ['むずかしい', '宝物は机の下', 0, 21]];
