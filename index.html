@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>駅番号暗号メーカー</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ekicode-maker.pages.dev/">
+<meta name="description" content="文章を入れると、東京と大阪の地下鉄の駅番号を使った暗号になります。作って送って、解いて遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="駅番号暗号メーカー">
+<meta property="og:title" content="駅番号暗号メーカー">
+<meta property="og:description" content="文章を入れると、東京と大阪の地下鉄の駅番号を使った暗号になります。作って送って、解いて遊べます。">
+<meta property="og:url" content="https://ekicode-maker.pages.dev/">
+<meta property="og:image" content="https://ekicode-maker.pages.dev/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="駅番号暗号メーカーのロゴ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Kurenaido&display=swap">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffd400,#f2c800);--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#f3f3f0);--sub:light-dark(#55554f,#b4b4ac);--soft:light-dark(#f2f2ee,#242422);--line:light-dark(#d5d5ce,#3d3d39);--red:light-dark(#c8102e,#ff7a85);--ok:light-dark(#00703c,#5fd39a);--pen:#1f3a93;--sign:"Barlow Semi Condensed","Zen Kaku Gothic New",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h2{font-size:22px;line-height:1.3;font-weight:900}h3{font-size:16px;font-weight:700}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);font-weight:700}
+.b:hover{background:var(--soft)}.b.p{background:var(--ink);color:var(--bg)}.b.p:hover{opacity:.86}.b:disabled{opacity:.4;cursor:default}
+.tx{border:0;background:none;min-height:44px;padding:6px 8px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+:focus-visible{outline:3px solid light-dark(#0a5bd3,#8dbbff);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sub{color:var(--sub);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--y);color:#111}
+header .in{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px;padding-top:14px}
+h1{line-height:0;padding-bottom:10px;display:flex;align-items:flex-end;gap:12px}h1 .lg{width:clamp(218px,26vw,264px);height:auto}h1 .mk{width:clamp(56px,6.7vw,68px);height:auto;flex:none}
+nav{display:flex;gap:4px}nav a{color:#111;text-decoration:none;font-weight:700;padding:10px 16px;min-height:44px;border-radius:6px 6px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}nav a:focus-visible{outline-color:#111;outline-offset:-3px}
+@media(max-width:600px){header .in{padding-inline:0}h1{padding-inline:16px}nav{width:100%;gap:0}nav a{flex:1;text-align:center;padding-inline:4px}nav a:first-child{border-top-left-radius:0}nav a:last-child{border-top-right-radius:0}}
+</style>
+<header><div class="in"><h1><svg class="mk" aria-hidden="true" viewBox="0 0 110 118"><path d="M0 72H60" stroke="#0068b7" stroke-width="17"></path><path d="M60 0V60" stroke="#d7003a" stroke-width="17"></path><rect x="17" y="29" width="86" height="86" rx="24" fill="#ffffff" stroke="#111111" stroke-width="10"></rect><g transform="translate(0 -1)"><circle cx="60" cy="61" r="13" fill="#111111"></circle><path d="M54 66L48 93H72L66 66Z" fill="#111111"></path></g></svg><svg class="lg" role="img" aria-label="駅番号暗号メーカー" viewBox="0 0 760 236" text-anchor="middle" font-weight="900"><path d="M56 172H284" stroke="#0068b7" stroke-width="20"></path><path d="M284 60V172" stroke="#d7003a" stroke-width="20"></path><circle cx="56" cy="172" r="47" fill="#ffffff" stroke="#0068b7" stroke-width="10"></circle><circle cx="170" cy="172" r="47" fill="#ffffff" stroke="#0068b7" stroke-width="10"></circle><rect x="236" y="8" width="96" height="92" rx="12" fill="#d7003a"></rect><rect x="230" y="118" width="108" height="108" rx="30" fill="#ffffff" stroke="#111111" stroke-width="10"></rect><text x="56" y="192" font-size="56" fill="#111111">駅</text><text x="170" y="192" font-size="56" fill="#111111">番</text><text x="284" y="76" font-size="62" fill="#ffffff">暗</text><text x="284" y="196" font-size="68" fill="#111111">号</text><text x="402.0" y="205" font-size="92" fill="#111111">メ</text><text x="498.0" y="205" font-size="92" fill="#111111">ー</text><text x="594.0" y="205" font-size="92" fill="#111111">カ</text><text x="690.0" y="205" font-size="92" fill="#111111">ー</text></svg></h1>
+<nav aria-label="メニュー"><a href="#make">作る</a><a href="#solve">解く</a><a href="#table">駅を調べる</a></nav></div></header>
+
+<style>
+main{padding-block:22px 64px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 36px;align-items:start}
+#lvl{margin-top:6px;min-height:3.2em}#lvl b{color:var(--ink)}
+textarea{width:100%;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:12px 14px;font-size:20px;line-height:1.5;resize:vertical;min-height:88px}
+label.h{font-weight:700;display:block;margin-bottom:6px}
+.chip{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--soft);font-weight:500}.chip:hover{border-color:var(--ink)}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;font-size:14px;margin-bottom:4px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;padding:9px 12px;font-weight:500;font-size:15px;line-height:26px}.seg input:checked+span{background:var(--ink);color:var(--bg);font-weight:700}.seg label+label span{border-left:1px solid var(--line)}
+.seg input:focus-visible+span{outline:3px solid light-dark(#0a5bd3,#8dbbff);outline-offset:-3px}
+/* 手帳 */
+.memo{position:relative;background:#fbfcfd repeating-linear-gradient(transparent 0 51px,#b9cbe3 51px 52px);color:var(--pen);border-radius:4px 14px 14px 4px;box-shadow:0 1px 0 #0003,0 10px 26px -12px #0007;padding:52px 18px 52px 46px;font:27px/52px "Zen Kurenaido","Zen Kaku Gothic New",cursive;overflow:hidden}
+.memo::before{content:"";position:absolute;left:12px;top:14px;bottom:14px;width:14px;background:radial-gradient(circle at 7px 13px,#3a3a38 0 6px,#0000 6.6px) 0 0/14px 26px}
+.memo::after{content:"";position:absolute;right:-50px;bottom:-60px;width:230px;height:190px;background:radial-gradient(closest-side,#5a78c92b,#5a78c922 30%,#5a78c912 60%,#5a78c906 82%,#5a78c900);pointer-events:none}
+.memo li{height:52px;display:flex;align-items:center;white-space:nowrap;position:relative}
+/* 右寄り：駅名の場所を先に確保し、残りの幅で寄せる。割合だけで寄せると、狭いときに駅名が縦に折れる */
+.memo li.o{padding-left:max(16%,min(42%,100% - 190px))}.memo li.o:has(.arr){padding-left:max(10%,min(42%,100% - 236px))}
+.sym,.arr{flex:none}.sym{display:inline-flex;align-items:center;position:relative;line-height:1}
+.sym i{flex:none;font-style:normal;width:26px;height:36px;display:grid;place-items:center;position:relative}
+.sym i.c::after{content:"";position:absolute;inset:0 -4px;border:2px solid var(--pen);border-radius:52% 48% 50% 50%/48% 52% 50% 50%;transform:rotate(-9deg)}
+.sym.w::before{content:"";position:absolute;inset:-3px -8px;border:2px solid var(--pen);border-radius:50%/48% 52% 50% 50%;transform:rotate(-3deg)}
+.sym.w{margin-right:8px}.arr{margin-left:8px}.hint{margin-left:16px;font-size:20px;opacity:.88}.hint.e{white-space:normal;line-height:1.15;word-break:break-all;text-wrap:balance}.hint.n{white-space:nowrap}.hint.s{display:flex;align-items:center;flex:0 1 auto}
+/* こすれ跡：どの層も枠の内側で透明まで消えるので、端が切れない */
+.hint b{flex:0 1 auto;width:calc(var(--n)*1em + 1.2em);min-width:1.9em;height:1.9em;margin:0 -.5em 0 -.45em;transform:rotate(-2deg);--k:31 58 147;background:
+radial-gradient(closest-side,rgb(var(--k)/.62),rgb(var(--k)/.46) 35%,rgb(var(--k)/.18) 68%,rgb(var(--k)/.05) 87%,rgb(var(--k)/0)) 0 45%/72% 62% no-repeat,
+radial-gradient(closest-side,rgb(var(--k)/.34),rgb(var(--k)/.2) 45%,rgb(var(--k)/.06) 78%,rgb(var(--k)/0)) 60% 62%/82% 48% no-repeat,
+radial-gradient(closest-side,rgb(var(--k)/.24),rgb(var(--k)/.12) 50%,rgb(var(--k)/.03) 82%,rgb(var(--k)/0)) 100% 30%/66% 34% no-repeat,
+radial-gradient(closest-side,rgb(var(--k)/.13),rgb(var(--k)/.05) 60%,rgb(var(--k)/0)) 0 0/100% 100% no-repeat}
+.hint b:nth-of-type(2n){transform:rotate(3deg) scaleY(.92)}
+.empty{color:#51648f;font-size:20px;white-space:normal!important;margin-bottom:156px;line-height:1.4}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.memo{padding-left:40px;padding-right:10px}.hint{margin-left:9px;font-size:17px}.arr{margin-left:4px;font-size:21px}}
+@media(max-width:365px){.sym i{width:23px}.memo{padding-left:36px}.hint{margin-left:7px}}
+</style>
+<main class="in">
+<section id="v-make">
+ <div class="two">
+  <div style="display:grid;gap:16px">
+   <div><label class="h" for="msg">暗号にする文章</label>
+   <textarea id="msg" rows="2" maxlength="60" placeholder="例：今夜九時 渋谷に集合"></textarea>
+   <p id="lvl" class="sub" role="status"></p></div>
+   <div class="row" style="gap:14px 22px;align-items:start">
+    <fieldset><legend>使う街</legend><div class="seg" id="o-city"></div></fieldset>
+    <fieldset><legend>解く人へのヒント</legend><div class="seg" id="o-memo"></div></fieldset>
+   </div>
+   <p class="sub" id="memo-note"></p>
+   <div id="bad" role="status"></div>
+   <div class="row"><button class="b" id="shuffle">別の駅で作り直す</button><button class="tx" id="undo" disabled>1つ戻す</button></div>
+  </div>
+  <div>
+   <ol class="memo" id="memo" aria-label="できた暗号"></ol>
+   <div class="row" style="margin-top:14px"><button class="b p" id="c-link">問題のリンクをコピー</button><button class="b" id="c-text">暗号をコピー</button><button class="b" id="c-img" hidden>画像で保存</button><button class="tx" id="try">自分で解いてみる</button></div>
+  </div>
+ </div>
+ <style>
+ #brk{margin-top:36px}#groups{margin-top:14px}
+ .g{border-top:1px solid var(--line)}.g li{row-gap:4px;padding:7px 0}
+ #groups{margin-top:0!important}
+ .hd,.g li{display:grid;grid-template-columns:var(--l) var(--b) minmax(0,1fr) auto;column-gap:12px;align-items:center}
+ #brk{--l:168px;--b:58px;--w:64px;--c:80px}.hd{margin-top:16px;padding-bottom:4px}.hd>:last-child{grid-column:2/-1}
+ /* 元の字・矢印・暗号の字。幅を固定して、字数が違っても縦にそろえる */
+ .w1{display:grid;grid-template-columns:var(--w) 14px var(--c);column-gap:5px;align-items:baseline;color:var(--sub)}
+ .was{font-size:16px;line-height:1.3;word-break:break-all}.w1 .big{color:var(--ink);word-break:break-all}.w1 .big small{white-space:nowrap}
+ .big.n3{font-size:18px}.big.n5{font-size:15px}
+ .weak{grid-column:1/-1;font-size:14px;color:var(--red);padding-bottom:2px}
+ #bad:empty{display:none}#seen{margin-top:2px;font-size:22px;font-weight:700;line-height:1.7;overflow-wrap:anywhere}#seen u{text-decoration:underline wavy var(--red) 2px;text-underline-offset:6px}
+ .big{font-size:22px;font-weight:900;line-height:1.2}.big small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+ .name mark{background:var(--y);color:#111;padding:0;border-radius:2px}
+ .bd{font:700 16px/1 var(--sign);display:inline-grid;place-items:center;flex:none;width:58px;height:32px}
+ .bd.t{border:3.5px solid var(--c);border-radius:16px;background:#fff;color:#111}.bd.o{background:var(--c);color:var(--f);border-radius:4px}
+ .ed{grid-column:1/-1;background:var(--soft);border-radius:8px;padding:12px;display:grid;gap:10px;margin-bottom:6px}
+ .pick{min-height:44px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 12px 4px 6px;font-size:15px}.pick:hover{border-color:var(--ink)}.pick[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+ .pick.z{padding-left:12px;font-weight:700}.err{color:var(--red);font-weight:700}
+ @media(max-width:600px){#brk{--l:108px;--b:54px;--w:38px;--c:46px}.hd,.g li{column-gap:8px}.g .bd{width:54px}.was.n3{font-size:12.5px}.w1 .big small{font-size:12px;letter-spacing:-.05em}.big.n3{font-size:15px}.big.n5{font-size:13px}.g .b{padding-inline:10px}}
+ </style>
+ <div id="brk"><h2>1字ずつの内訳</h2><p style="margin-top:4px">暗号はもうできています。ここは答えの控えです。直したい字があるときだけ「変える」を押してください。</p><h3 style="margin-top:16px">解いた人が読む字</h3><p id="seen"></p><p class="sub" id="weakn"></p><div class="hd sub"><span class="w1"><span>文章</span><span>→</span><span>暗号</span></span><span>指している駅</span></div><ol id="groups"></ol></div>
+</section>
+
+<section id="v-solve" hidden>
+ <style>
+ .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;padding:12px 0 4px}.how b{display:block}
+ details>summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:9px}
+ .got{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}.got span{min-width:34px;height:40px;padding:0 5px;border-bottom:3px solid var(--line);display:grid;place-items:center;font-size:21px;font-weight:700}.got .on{border-color:var(--ink)}.got .ok{border-color:var(--ok);color:var(--ok)}.got .ng{border-color:var(--red);color:var(--red)}
+ #qm li{padding:0}#qm button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:52px;display:flex;align-items:center;padding-right:56px}#qm li.o{padding-left:0}#qm li.o:has(.arr){padding-left:0}#qm li.o button{padding-left:max(16%,min(42%,100% - 246px))}#qm li.o:has(.arr) button{padding-left:max(9%,min(42%,100% - 292px))}
+ #qm button:focus-visible{outline:3px solid #0a5bd3;outline-offset:-3px}#qm li.cur::before{content:"";position:absolute;inset:3px -8px 3px -8px;background:#ffd40059;border-radius:6px}#qm button{position:relative}
+ #qm .a{position:absolute;right:0;min-width:42px;height:40px;padding:0 6px;display:grid;place-items:center;border:1.5px dashed #7d8fb8;border-radius:6px;background:#fff;color:#111;font:700 20px/1 "Zen Kaku Gothic New",sans-serif}#qm .a.f{border-style:solid;border-color:#111}#qm .a.ok{border-color:#00703c;color:#00703c}#qm .a.ng{border-color:#c8102e;color:#c8102e}
+ #panel{background:var(--soft);border-radius:10px;padding:16px;display:grid;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+ .ln h3{display:flex;gap:8px;align-items:center;margin-bottom:6px}.ln h3 i{width:26px;height:8px;border-radius:4px;background:var(--c)}
+ .sts{display:flex;flex-wrap:wrap;gap:6px}.sts button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:4px 10px;font-size:15px}.sts button:hover{border-color:var(--ink)}.sts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sts b{font:700 15px var(--sign);margin-right:5px}
+ .tiles button{min-width:52px;min-height:52px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);font-size:23px;font-weight:700;padding:0 8px}.tiles button:hover{background:var(--y);color:#111}
+ .hn{border-left:0;font-weight:700}.done{background:var(--y);color:#111;border-radius:10px;padding:20px;margin-top:18px}.done p.m{font-size:clamp(24px,4vw,34px);font-weight:900;line-height:1.35;overflow-wrap:anywhere}.done .b{background:#fff;color:#111;border-color:#111}
+ input[type=text],input[type=search]{min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);padding:8px 12px;font-size:16px}
+ .x{display:none}
+ @media(max-width:820px){#panel{position:fixed;inset:auto 0 0;z-index:5;border-radius:14px 14px 0 0;max-height:52vh;box-shadow:0 -8px 30px #0005;padding-bottom:22px}#panel .x{display:inline-block}.how{grid-template-columns:minmax(0,1fr)}body.sheet main{padding-bottom:56vh}}
+ </style>
+ <div id="s0"><h2>暗号を解く</h2>
+  <label class="h" for="paste" style="margin-top:16px">もらった暗号</label>
+  <textarea id="paste" rows="4" style="font-size:16px" placeholder="暗号の文字を貼り付け"></textarea>
+  <div class="row" style="margin-top:8px"><button class="b p" id="load">解きはじめる</button><span id="perr" class="err" role="status"></span></div>
+  <h3 style="margin:26px 0 8px">練習問題で試す</h3><div class="row" id="qs"></div></div>
+ <details id="how" open style="margin-top:14px"><summary>解き方</summary><div class="how">
+  <p><b>記号は駅番号</b>「Y12」なら路線がY、駅が12番。同じ番号が東京と大阪の両方にあることも。</p>
+  <p><b>左右で街が決まる</b>エスカレーターで立つ側と同じで、左寄りは東京、右寄りは大阪。</p>
+  <p><b>丸の位置が何文字目か</b>1つ目に丸なら駅名の1文字目。全体が丸なら駅名をまるごと。矢印は反対の街を指す。</p></div>
+  <p class="sub">最後は音で読みます。「根」「こ」と並んだら「猫」、「寺」は「時」かもしれません。</p></details>
+ <div id="s1" hidden><div class="row" style="justify-content:space-between;margin-top:8px"><h2 id="qt">問題</h2><button class="b" id="other">別の暗号を解く</button></div>
+ <div class="got" id="got" aria-label="読めた文字"></div>
+ <div class="two">
+  <div><ol class="memo" id="qm" aria-label="問題の暗号"></ol>
+   <div class="row" style="margin-top:14px"><button class="b p" id="check">答え合わせ</button><button class="b" id="reset">最初から</button><button class="tx" id="all">答えを全部見る</button></div>
+   <p id="res" role="status" style="font-weight:700;margin-top:8px"></p><div id="done"></div></div>
+  <div id="panel" aria-label="駅を探す"></div>
+ </div>
+ </div>
+</section>
+
+<section id="v-table" hidden>
+ <style>
+ #q{width:min(100%,420px)}.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 32px;margin-top:20px}
+ .lines li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}.lines h3{display:flex;gap:8px;align-items:center;border-bottom:4px solid var(--c);padding-bottom:6px;margin-bottom:6px}
+ </style>
+ <div class="row" style="gap:14px"><div><label class="h" for="q">駅名・使いたい字・駅番号で探す</label><input type="search" id="q" placeholder="例：橋、Y12、しぶや"></div>
+ <fieldset><legend>街</legend><div class="seg" id="o-tab"></div></fieldset></div>
+ <p class="sub" id="qn" role="status" style="margin-top:10px"></p><div class="lines" id="lines"></div>
+</section>
+</main>
+<style>footer a{color:inherit}footer{border-top:1px solid var(--line);padding-block:20px 40px}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:6px;font-weight:700;z-index:9;max-width:92vw}
+dialog{border:0;border-radius:10px;padding:20px;width:min(92vw,560px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}</style>
+<footer><div class="in sub"><p>駅名と番号：大阪は2025年4月の全線路線図、東京は2023年3月の路線図の駅名と公開されている駅番号。丸ノ内線の支線（Mb）と他社線は使いません。各鉄道会社とは関係のない非公式のページです。</p><p>漢字の読み：<a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project">KANJIDIC2</a>（EDRDG、<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja">CC BY-SA 4.0</a>）を加工。</p></div></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"><label class="h" for="dt">自動でコピーできませんでした。選択してコピーしてください。</label><textarea id="dt" rows="5" readonly style="font-size:14px"></textarea><div class="row" style="margin-top:10px"><button class="b" id="dx">閉じる</button></div></dialog>
+
+<script src="stations.js"></script><script src="readings.js"></script><script src="engine.js"></script>
+<script>{
+// 問題リンクの土台
+const PAGE = location.href.split('#')[0];
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const same = (a, b) => a.replace(/ヶ/g, 'ケ') === b.replace(/ヶ/g, 'ケ');
+const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 140; };
+const ICON = '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true" style="flex:none"><path d="M0 72H60" stroke="#0068b7" stroke-width="17"></path><path d="M60 0V60" stroke="#d7003a" stroke-width="17"></path><rect x="17" y="29" width="86" height="86" rx="24" fill="#ffffff" stroke="#111111" stroke-width="10"></rect><g transform="translate(0 -1)"><circle cx="60" cy="61" r="13" fill="#111111"></circle><path d="M54 66L48 93H72L66 66Z" fill="#111111"></path></g></svg>';
+const badge = s => `<span class="bd ${s.city}" style="--c:${s.line.color};--f:${dark(s.line.color) ? '#111' : '#fff'}">${s.l}${s.no}</span>`;
+const hl = (s, pos) => pos === 0 ? `<mark>${s.name}</mark>` : [...s.name].map((c, i) => i === pos - 1 ? `<mark>${c}</mark>` : c).join('');
+const sym = r => `<span class="sym${r.pos ? '' : ' w'}">${slots(r).map((c, i) => `<i${r.pos === i + 1 ? ' class="c"' : ''}>${c}</i>`).join('')}</span>${r.arrow ? `<span class="arr">${r.s.city === 't' ? '→' : '←'}</span>` : ''}`;
+const hintHTML = (r, lv) => { const m = memoOf(r, lv); return m ? `<span class="hint ${lv === 2 ? m.length < 5 ? 'e n' : 'e' : 's'}"${lv === 2 && m.length > 4 ? ` style="font-size:${m.length > 8 ? 12 : m.length > 5 ? 14 : 16}px;letter-spacing:-.02em"` : ''}>${m.replace(/■+/g, x => `<b style="--n:${x.length}"></b>`)}</span>` : ''; };
+const say = r => `${CITY[r.s.city]}の${r.s.l}${r.s.no}、丸は${r.pos ? r.pos + '番目' : '全体'}`;
+
+/* 状態 */
+const S = { msg: '', city: 'b', memo: 1, seed: 7, ov: {}, view: 'make', q: null, ans: [], hint: [], tab: 'b' };
+let past = [], open = null, groups = [], cur = 0, pickSt = null, checked = false, find = '';
+const rowsOf = () => groups.flatMap(g => g.rows || []);
+const dump = () => ({ ...S, q: S.q && { code: encode(S.q), title: S.q.title, free: S.q.free } });
+const save = () => { try { localStorage.setItem('ekiango1', JSON.stringify(dump())); } catch {} };
+const restore = d => { if (!d || typeof d.msg !== 'string') return; const { q, ...o } = d; Object.assign(S, o); const p = q && decode(q.code); S.q = p ? { ...p, title: q.title, free: q.free } : null; };
+
+const seg = (id, key, opts, fn) => { $(id).innerHTML = opts.map(([v, t]) => `<label><input type="radio" name="${id}" value="${v}"${String(S[key]) === String(v) ? ' checked' : ''}><span>${t}</span></label>`).join('');
+  $(id).onchange = e => { S[key] = typeof opts[0][0] === 'number' ? +e.target.value : e.target.value; fn(); }; };
+let tt; const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, 2600); };
+const copy = async (t, ok) => { try { await navigator.clipboard.writeText(t); toast(ok); } catch { $('dt').value = t; $('dlg').showModal(); $('dt').select(); } };
+$('dx').onclick = () => $('dlg').close();
+
+/* 作る */
+$('msg').oninput = e => { S.msg = e.target.value; open = null; make(); };
+const mark = () => { past.push(JSON.stringify([S.seed, S.ov])); if (past.length > 50) past.shift(); };
+$('shuffle').onclick = () => { mark(); S.seed = Math.floor(Math.random() * 1e9); S.ov = {}; open = null; make(); };
+$('undo').onclick = () => { if (past.length) [S.seed, S.ov] = JSON.parse(past.pop()); make(); };
+const NOTE = ['記号だけです。いちばん難しい設定です。', '1字だけ読めて、残りは雨でにじみます。', '駅名を全部見せます。はじめての人向けです。'];
+
+function make() {
+  groups = build(S.msg, S); const rows = rowsOf(), bad = groups.filter(g => g.bad);
+  $('memo').innerHTML = rows.length ? rows.map(r => `<li class="${r.s.city}"><span class="row" style="gap:0;flex-wrap:nowrap" role="img" aria-label="${say(r)}">${sym(r)}${hintHTML(r, S.memo)}</span></li>`).join('') : '<li class="empty">文章を入れると、ここに暗号が出ます</li>';
+  $('memo-note').textContent = NOTE[S.memo];
+  const kanaN = groups.reduce((a, g) => a + (g.key && [...g.src].every(isKana) ? [...g.src].length : 0), 0), snd = rows.filter(r => r.read && !r.whole).length / (rows.length || 1);
+  $('lvl').innerHTML = rows.length ? `解く難しさ：<b>${snd < .3 ? 'やさしい' : snd < .6 ? 'ふつう' : 'むずかしい'}</b>　${kanaN >= 3 ? `かなが${kanaN}字。漢字で言い換えると解きやすくなります。` : snd < .3 ? 'ほとんどの字が、そのまま読めます。' : snd < .6 ? '音で読み替える字があります。' : '音で読み替える字が多めです。'}` : '漢字が多いほどやさしく、ひらがなが多いほど難しくなります。';
+  $('bad').innerHTML = bad.length ? `<p class="err">暗号にできない字：${bad.map(g => `「${esc(g.src)}」`).join('')}</p><p class="sub">${esc(bad[0].bad)}。この字は暗号から抜けています。</p>` : '';
+  for (const i of ['c-link', 'c-text', 'c-img', 'try']) $(i).disabled = !rows.length;
+  $('undo').disabled = !past.length; $('brk').hidden = !groups.some(g => !g.sep);
+  $('groups').innerHTML = groups.map((g, gi) => g.sep ? '' : `<li class="g">${g.bad ? `<p class="err" style="padding:12px 0">${esc(g.src)}：${g.bad}</p>` : `<ol>${g.rows.map((r, i) => line(g, gi, r, i)).join('')}</ol>`}</li>`).join('');
+  $('seen').innerHTML = groups.map(g => g.sep ? '　' : (g.rows || []).map(r => r.weak ? `<u>${esc(r.ch)}</u>` : esc(r.ch)).join('')).join('');
+  const wk = rows.filter(r => r.weak).length; $('weakn').textContent = wk ? `波線の${wk}字は、元の音に戻しにくい字です。「変える」で別の字や読みにするか、文章の言い回しを変えると伝わりやすくなります。` : '';
+  save();
+}
+function line(g, gi, r, i) {
+  const on = open === r.key;
+  const kana = [...g.src].every(isKana), was = kana && r.read ? r.read : g.src, keep = r.whole && r.ch === g.src || !r.read || (kana && hira(r.ch) === r.read);
+  const n = [...r.ch].length, sub = keep ? 'そのまま' : r.whole || was === r.read || hira(r.ch) === r.read ? '' : r.read;
+  return `<li><div class="w1"><span class="was${[...was].length > 2 ? ' n3' : ''}">${esc(was)}</span><span aria-label="を">→</span><div class="big${n > 4 ? ' n5' : n > 2 ? ' n3' : ''}">${esc(r.ch)}${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>${badge(r.s)}<div class="name">${hl(r.s, r.pos)}<div class="sub">${CITY[r.s.city]} ${r.s.line.name}</div></div><button class="b" data-open="${esc(r.key)}" aria-expanded="${on}">${on ? '閉じる' : '変える'}</button>${r.weak ? `<p class="weak">${r.note ? esc(r.note) : `「${esc(r.read)}」は、あまり使わない読み`}ので伝わりにくい字です</p>` : ''}${on ? editor(g, gi, r) : ''}</li>`;
+}
+function editor(g, gi, r) {
+  const st = r.whole ? byName.get(r.ch).filter(s => inCity(s, S.city)).map(s => ({ s, pos: 0 })) : cands(r.ch, S.city);
+  let h = `<div><h3>字はそのまま、駅を変える</h3><div class="row" style="margin-top:6px">${st.map(c => `<button class="pick" data-st="${c.s.code},${c.pos}" aria-pressed="${c.s === r.s && c.pos === r.pos}">${badge(c.s)}<span class="name">${hl(c.s, c.pos)}</span></button>`).join('')}</div></div>`;
+  const alt = r.read && !r.whole ? [...new Map(lookup(readMap(S.city), r.read, true).filter(o => !o.whole).sort((a, b) => a.pen - b.pen).map(o => [o.ch, o])).keys()].slice(0, 12) : [];
+  if (alt.length > 1) h += `<div><h3>「${esc(r.read)}」と読む別の字に変える</h3><div class="row" style="margin-top:6px">${alt.map(c => `<button class="pick z" data-ch="${c}" aria-pressed="${c === r.ch}">${c}</button>`).join('')}</div></div>`;
+  if (g.opts.length > 1) h += `<div><h3>「${esc(g.src)}」の読み方や表し方を変える</h3><div class="row" style="margin-top:6px">${g.opts.map((o, i) => `<button class="pick z" data-opt="${i}" aria-pressed="${i === g.sel}">${esc(o.label)}</button>`).join('')}</div></div>`;
+  if (r.pos === 0) h += `<div><button class="pick z" data-arrow aria-pressed="${!!r.arrow}">反対の街の地名として読む矢印を${r.arrow ? '外す' : '付ける'}</button></div>`;
+  return `<div class="ed" data-g="${gi}">${h}</div>`;
+}
+$('groups').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) { open = open === b.dataset.open ? null : b.dataset.open; make(); [...$('groups').querySelectorAll('[data-open]')].find(x => x.dataset.open === b.dataset.open)?.focus(); return; }
+  const g = groups[+b.closest('.ed').dataset.g], r = g.rows.find(r => r.key === open); mark();
+  const now = o => ({ code: r.s.code, pos: r.pos, ...(S.ov[r.key]?.ch ? { ch: r.ch } : {}), ...o });
+  if (b.dataset.st) { const [code, pos] = b.dataset.st.split(','); S.ov[r.key] = now({ code, pos: +pos }); }
+  else if (b.dataset.ch) { const c = cands(b.dataset.ch, S.city)[0]; S.ov[r.key] = { ch: b.dataset.ch, code: c.s.code, pos: c.pos }; }
+  else if (b.dataset.opt) { S.ov['o:' + g.key] = +b.dataset.opt; open = `${g.key}/${b.dataset.opt}/0`; }
+  else if ('arrow' in b.dataset) S.ov[r.key] = now({ arrow: !r.arrow });
+  make();
+};
+const problem = () => ({ rows: rowsOf(), memo: S.memo, msg: S.msg.trim() });
+$('c-link').onclick = () => copy(PAGE + '#' + encode(problem()), '問題のリンクをコピーしました');
+$('c-text').onclick = () => copy(cipherText(rowsOf(), S.memo), '暗号をコピーしました');
+$('try').onclick = () => { setQ({ ...problem(), title: '自分で作った問題' }); location.hash = 'solve'; };
+
+let dl = null;
+dl = { save: async ({ filename, data }) => { const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } };
+$('c-img').hidden = false;
+async function png() {
+  const rows = rowsOf(), W = 900, L = 92, H = L * (rows.length + 2), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
+  await document.fonts.load('46px "Zen Kurenaido"', '駅名1A').catch(() => {});
+  await document.fonts.load('900 56px "Zen Kaku Gothic New"', '駅番号暗メーカ').catch(() => {});
+  x.fillStyle = '#fbfcfd'; x.fillRect(0, 0, W, H); x.fillStyle = '#b9cbe3'; for (let y = L; y < H; y += L) x.fillRect(0, y - 2, W, 2);
+  x.fillStyle = '#3a3a38'; for (let y = 36; y < H - 20; y += 46) { x.beginPath(); x.arc(36, y, 10, 0, 7); x.fill(); }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3.5; x.strokeStyle = x.fillStyle = '#1f3a93';
+  rows.forEach((r, i) => {
+    const y = L * (i + 1.5), x0 = r.s.city === 'o' ? 460 : 110; x.font = '48px "Zen Kurenaido",sans-serif';
+    slots(r).forEach((ch, k) => { x.fillText(ch, x0 + k * 46, y); if (r.pos === k + 1) { x.beginPath(); x.ellipse(x0 + k * 46, y, 29, 33, -.2, 0, 7); x.stroke(); } });
+    if (!r.pos) { x.beginPath(); x.ellipse(x0 + 46, y, 84, 36, -.05, 0, 7); x.stroke(); if (r.arrow) x.fillText(r.s.city === 't' ? '→' : '←', x0 + 164, y); }
+    x.font = '34px "Zen Kurenaido",sans-serif'; x.textAlign = 'left';
+    const hx = x0 + 156 + (r.arrow ? 50 : 0), mt = memoOf(r, S.memo), u = Math.min(34, (W - 40 - hx) / (mt.length || 1)); x.font = `${u}px "Zen Kurenaido",sans-serif`;
+    for (const m of mt.matchAll(/■+|[^■]+/g)) {
+      const px = hx + m.index * u; if (m[0][0] !== '■') { x.fillText(m[0], px, y); continue; }
+      const w = m[0].length * u + 44;
+      for (const [cx, cy, rx, ry, a] of [[.36, -2, .4, 24, .6], [.52, 7, .44, 18, .34], [.7, -8, .34, 13, .24]]) {
+        x.save(); x.translate(px - 20 + w * cx, y + cy); x.rotate(-.04); x.scale(w * rx, ry); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+        for (const [o, k] of [[0, 1], [.35, .74], [.68, .29], [.87, .08], [1, 0]]) g.addColorStop(o, `rgba(31,58,147,${a * k})`);
+        x.fillStyle = g; x.beginPath(); x.arc(0, 0, 1, 0, 7); x.fill(); x.restore();
+      }
+    }
+    x.textAlign = 'center';
+  });
+  // 右下にアイコンとタイトルロゴ
+  const rr = (a, b, w, h, q, f) => { x.beginPath(); x.roundRect(a, b, w, h, q); x.fillStyle = f; x.fill(); }, bar = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); };
+  const dot = (a, b, q, f) => { x.beginPath(); x.arc(a, b, q, 0, 7); x.fillStyle = f; x.fill(); }, ch = (t, a, b, z, f = '#111') => { x.font = `900 ${z}px "Zen Kaku Gothic New",sans-serif`; x.fillStyle = f; x.fillText(t, a, b); };
+  x.save(); x.translate(W - 336, H - 80); rr(0, 4, 64, 64, 15, '#ffd400'); x.translate(9, 12); x.scale(.4, .4);
+  bar(0, 63, 30, 17, '#0068b7'); bar(51, 0, 17, 40, '#d7003a'); rr(12, 24, 96, 96, 29, '#111'); rr(22, 34, 76, 76, 19, '#fff'); dot(60, 60, 13, '#111');
+  x.beginPath(); x.moveTo(54, 65); x.lineTo(48, 92); x.lineTo(72, 92); x.lineTo(66, 65); x.fill(); x.restore();
+  x.save(); x.translate(W - 256, H - 82); x.scale(.305, .305); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  bar(56, 162, 228, 20, '#0068b7'); bar(274, 60, 20, 112, '#d7003a');
+  for (const a of [56, 170]) { dot(a, 172, 52, '#0068b7'); dot(a, 172, 42, '#fff'); }
+  rr(236, 8, 96, 92, 12, '#d7003a'); rr(225, 113, 118, 118, 35, '#111'); rr(235, 123, 98, 98, 25, '#fff');
+  ch('駅', 56, 192, 56); ch('番', 170, 192, 56); ch('暗', 284, 76, 62, '#fff'); ch('号', 284, 196, 68); [...'メーカー'].forEach((c, k) => ch(c, 402 + 96 * k, 205, 92)); x.restore();
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+$('c-img').onclick = async () => { try { await dl.save({ filename: '駅番号暗号.png', data: await png() }); } catch { toast('保存しませんでした'); } };
+
+/* 解く */
+const QS = [['やさしい', '今夜九時 銀座', 2, 11], ['ふつう', '誕生日おめでとう', 1, 5], ['むずかしい', '宝物は机の下', 0, 21]];
+const SAMPLE = `Ⓝ05\nⒺ16\n　　　　Ⓒ14\n　　　　T①1\n　　　　M①2\nY1①\n(G10)→\nⒸ06\nE③2\n　　　　Ⓨ17`;
+const quiz = i => i === 3 ? { ...parse(SAMPLE), memo: 1, msg: '6月9日 3時 大阪の京橋 赤い花', title: 'しかけ全部入り' } : { rows: build(QS[i][1], { seed: QS[i][3] }).flatMap(g => g.rows || []), memo: QS[i][2], msg: QS[i][1], title: QS[i][0] + (i === 1 ? 'の問題' : '問題') };
+$('qs').innerHTML = [...QS.map(q => q[0]), 'しかけ全部入り'].map((t, i) => `<button class="chip" data-i="${i}">${t}</button>`).join('');
+$('qs').onclick = e => { const i = e.target.dataset.i; if (i) { setQ(quiz(+i)); solve(); } };
+function setQ(q) { S.q = q; S.ans = q.rows.map(() => ''); S.hint = q.rows.map(() => 0); cur = innerWidth > 820 ? 0 : null; pickSt = null; checked = false; $('res').textContent = ''; }
+const right = i => same(S.ans[i] || '', answer(S.q.rows[i])), won = () => S.q.rows.every((_, i) => right(i));
+const cls = i => S.ans[i] ? checked ? right(i) ? 'ok' : 'ng' : 'f on' : '';
+
+function solve() {
+  const q = S.q; $('s0').hidden = !!q; $('s1').hidden = !q;
+  if (!!q !== ($('how').parentNode === $('s1'))) { (q ? $('s1').firstElementChild : $('s0')).after($('how')); $('how').open = !q; }  // 問題中は題名の下に畳む
+  if (!q) { cur = null; panel(); return save(); } $('qt').textContent = q.title || '届いた問題';
+  $('got').innerHTML = q.rows.map((_, i) => `<span class="${cls(i)}">${esc(S.ans[i])}</span>`).join('');
+  $('qm').innerHTML = q.rows.map((r, i) => `<li class="${r.s.city}${i === cur ? ' cur' : ''}"><button data-i="${i}" aria-label="${i + 1}行目 ${say(r)} 答え ${esc(S.ans[i]) || '未回答'}">${sym(r)}${hintHTML(r, q.memo)}<span class="a ${cls(i)}">${esc(S.ans[i])}</span></button></li>`).join('');
+  panel(); finish(); save();
+}
+function finish() {
+  const q = S.q, all = checked && won(); $('all').hidden = all;
+  if (!all) return $('done').innerHTML = '';
+  const n = S.hint.reduce((a, b) => a + b, 0);
+  $('done').innerHTML = `<div class="done"><div class="row" style="flex-wrap:nowrap;gap:16px;align-items:center">${ICON}<div><p>${S.shown ? '答えはこちら' : n ? `正解。使ったヒントは${n}回` : 'ヒントなしで正解'}</p><p class="m">${esc(q.msg || q.rows.map(answer).join(''))}</p></div></div>${q.msg ? `<p style="margin-top:8px">駅名の字：${esc(q.rows.map(answer).join(''))}</p>` : '<p>音で読み替えると、伝えたい言葉になります。</p>'}<div class="row" style="margin-top:12px"><a class="b" href="#make" style="text-decoration:none">自分も暗号を作る</a></div></div>`;
+}
+const HINT = [r => `街は${CITY[r.s.city]}（${r.s.city === 't' ? '左' : '右'}寄り）`, r => `路線は${r.s.line.name}`, r => `駅は${r.s.name}`, r => `答えは「${answer(r)}」`];
+function panel() {
+  const show = !!S.q && cur !== null; $('panel').hidden = !show; document.body.classList.toggle('sheet', show); if (!show) return;
+  const q = S.q, r = q.rows[cur], ls = LINES.filter(l => l.l === r.s.l), h = S.hint[cur], top = $('panel').scrollTop;
+  $('panel').innerHTML = `<div class="row" style="justify-content:space-between"><h2><span style="font-family:var(--sign)">${r.s.l}${r.s.no}</span> はどの駅？</h2><button class="b x" data-x>閉じる</button></div>
+  <div class="row">${h < 4 ? `<button class="b" data-h>ヒントを見る（あと${4 - h}）</button>` : ''}${q.free ? `<button class="b" data-flip>左右を入れ替える</button>` : ''}</div>
+  ${h ? `<ul class="hn">${HINT.slice(0, h).map(f => `<li>${f(r)}</li>`).join('')}</ul>` : ''}
+  ${pickSt ? `<div><h3>${pickSt.name}（${CITY[pickSt.city]}）のどの字？</h3><div class="row tiles" style="margin-top:6px">${[...pickSt.name].map(c => `<button data-c="${c}">${c}</button>`).join('')}<button data-c="${pickSt.name}" style="font-size:16px">全部</button></div></div>` : ''}
+  ${ls.map(l => `<div class="ln" style="--c:${l.color}"><h3><i></i>${CITY[l.city]} ${l.name}</h3><div class="sts">${l.st.map(s => `<button data-s="${s.code}" aria-pressed="${s === pickSt}"><b>${s.no}</b>${s.name}</button>`).join('')}</div></div>`).join('')}`;
+  $('panel').scrollTop = top;
+}
+function put(v) {
+  S.ans[cur] = v; checked = false; S.shown = false; pickSt = null; const n = S.ans.findIndex((a, i) => !a && i > cur), m = n < 0 ? S.ans.findIndex(a => !a) : n;
+  $('res').textContent = ''; if (m >= 0) cur = m; else if (innerWidth <= 820) cur = null;
+  $('panel').scrollTop = 0; solve(); reveal();
+}
+const reveal = () => { if (cur !== null && innerWidth <= 820) { const b = $('qm').children[cur].getBoundingClientRect(); if (b.top < 60 || b.bottom > innerHeight * .46) scrollBy({ top: b.top - innerHeight * .24, behavior: 'smooth' }); } };
+$('qm').onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; pickSt = null; solve(); $('panel').scrollTop = 0; $('qm').children[cur].firstChild.focus({ preventScroll: true }); reveal(); } };
+$('panel').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('x' in d) { cur = null; solve(); } else if (d.c) put(d.c);
+  else if (d.s) { pickSt = byCode.get(d.s); panel(); $('panel').scrollTop = 0; $('panel').querySelector('.tiles button').focus({ preventScroll: true }); }
+  else if ('h' in d) { S.hint[cur]++; if (S.hint[cur] === 4) { S.ans[cur] = answer(S.q.rows[cur]); checked = false; } solve(); }
+  else if ('flip' in d) { const r = S.q.rows[cur], t = twin(r.s); if (!t || r.pos > [...t.name].length) return toast('反対の街にこの駅番号はありません'); r.s = t; S.ans[cur] = ''; checked = false; pickSt = null; solve(); }
+};
+$('check').onclick = () => { checked = true; S.shown = false; const n = S.q.rows.filter((_, i) => right(i)).length, t = S.q.rows.length; solve(); $('res').textContent = n === t ? '' : `${t}文字のうち${n}文字が正解です。`; if (n === t) { if (innerWidth <= 820) { cur = null; panel(); } $('done').scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+$('other').onclick = () => { S.q = null; S.ans = []; S.hint = []; solve(); scrollTo({ top: 0 }); };
+$('reset').onclick = () => { setQ(S.q); S.shown = false; solve(); };
+$('all').onclick = () => { S.ans = S.q.rows.map(answer); checked = true; S.shown = true; $('res').textContent = ''; if (innerWidth <= 820) cur = null; solve(); };
+$('load').onclick = () => {
+  const t = $('paste').value, p = decode(t) || parse(t);
+  if (!p.rows.length) return $('perr').textContent = '暗号を読み取れませんでした。「E2②」のように、丸の付いた記号を1行に1つ入れてください。';
+  $('perr').textContent = $('paste').value = '';
+  setQ({ rows: p.rows, memo: p.memo, msg: p.msg, title: '読み込んだ暗号', free: !p.msg }); solve();
+  if (p.bad?.length) $('res').textContent = `読めずに飛ばした行：${p.bad.slice(0, 3).join('、')}`;
+  scrollTo({ top: 0 });
+};
+
+/* 調べる */
+function table() {
+  const k = find.trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)), K = k.toUpperCase(), y = hira(k); let n = 0;
+  const hit = s => !k || s.name.includes(k) || s.yomi.includes(y) || (s.l + s.no).startsWith(K);
+  $('lines').innerHTML = LINES.filter(l => inCity(l, S.tab)).map(l => { const a = l.st.filter(hit); n += a.length; return a.length ? `<section style="--c:${l.color}"><h3>${CITY[l.city]} ${l.name}</h3><ul>${a.map(s => `<li>${badge(s)}<span class="name">${k && s.name.includes(k) ? s.name.split(k).map(esc).join(`<mark>${esc(k)}</mark>`) : s.name} <span class="sub">${s.yomi}</span></span></li>`).join('')}</ul></section>` : ''; }).join('');
+  $('qn').textContent = k ? n ? `${n}件。同じ駅でも路線ごとに1件と数えます。暗号に使えるのは駅名の3文字目までです。` : '見つかりませんでした。別の字か読みがなで試してください。' : '';
+  save();
+}
+$('q').oninput = e => { find = e.target.value; table(); };
+
+/* 画面の切り替え */
+function route() {
+  const h = location.hash.slice(1), p = h.startsWith('q-') && decode(h);
+  if (p) { setQ({ ...p, title: '届いた問題', free: !p.msg }); S.view = 'solve'; }
+  else if (['make', 'solve', 'table'].includes(h)) S.view = h;
+  else if (h.startsWith('q-')) { S.view = 'solve'; toast('リンクが途中で切れています。もう一度コピーしてもらってください'); }
+  show();
+}
+function show() {
+  for (const v of ['make', 'solve', 'table']) $('v-' + v).hidden = v !== S.view;
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + S.view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.body.classList.toggle('sheet', S.view === 'solve' && !!S.q && cur !== null);
+  if (S.view === 'make') make(); if (S.view === 'table') table();
+  if (S.view === 'solve') { if (S.q && cur === null && innerWidth > 820) cur = 0; solve(); }
+}
+function start(d) {
+  restore(d); $('msg').value = S.msg;
+  seg('o-city', 'city', [['b', '東京と大阪'], ['t', '東京'], ['o', '大阪']], () => { S.ov = {}; past = []; open = null; make(); });
+  seg('o-memo', 'memo', [[0, 'なし'], [1, 'にじみ'], [2, '駅名']], make);
+  seg('o-tab', 'tab', [['b', '両方'], ['t', '東京'], ['o', '大阪']], table);
+  route();
+}
+let old = null; try { old = JSON.parse(localStorage.getItem('ekiango1')); } catch {}
+if (old) { old.msg = ''; old.ov = {}; old.q = null; old.ans = []; old.hint = []; if (!location.hash) old.view = 'make'; }  // 開いた直後は、作るも解くも空から始める
+start(old); addEventListener('hashchange', route);
+}</script></body></html>
